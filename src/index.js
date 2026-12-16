@@ -1632,23 +1632,30 @@ function updateFilterSummary (searchparams) {
             value = input.find('option:selected').text().trim();
         }
 
-        if (label.includes('Location Search') && searchparams.type == "Zone") {
-            label = "Location"
-            value = searchparams.ctaname + ' (' + searchparams.ctaid + ')';
+        if (label.includes('Area Type')) {
+            if (searchparams.type == "Zone" && searchparams.ctaid) {
+                true; // okay to include this field
+            } else if (searchparams.type == "County" && searchparams.countyName) {
+                true; // okay to include this field
+            } else {
+                return;
+            }
         }
 
-        if (label.includes('Location Search') && searchparams.type == "County") {
-            label = "Location"
-            value = searchparams.countyName;
+        if (label.includes('Location Search')) {
+            if (searchparams.type == "Zone" && searchparams.ctaid) {
+                label = "Location"
+                value = searchparams.ctaname + ' (' + searchparams.ctaid + ')';
+            } else if (searchparams.type == "County" && searchparams.countyName) {
+                label = "Location"
+                value = searchparams.countyName;
+            } else {
+                return;
+            }
         }
 
-        let valueStyle = 'background-color: #e6eaff;; padding: 5px;';
-        if (label === 'Location') {
-            valueStyle = 'background-color: #feecd4; padding: 5px;';
-        }
-
-        summaryHtml += `<div style="margin-bottom: 15px;">
-                            <span class="subtitle" >${label}:</span> <span style="font-weight: bold; ; ${valueStyle}">${value}</span>
+        summaryHtml += `<div style="margin-bottom: 5px;">
+                            <span class="subtitle" >${label}:</span> <span style="font-weight: bold;">${value}</span>
                         </div>`;
     });
 

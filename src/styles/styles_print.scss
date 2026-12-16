@@ -34,6 +34,14 @@
         }
     }
 
+    .choropleth-legend {
+        margin-top: 3em;
+    }
+
+    .choropleth-legend-colortheme {
+        display: none;
+    }
+
     .choropleth-legend .choropleth-legend-picker {
         border: 0 none transparent;
         padding: 0;
@@ -41,6 +49,26 @@
         -webkit-appearance: none;
         -moz-appearance: none;
         appearance: none;
+
+        font-weight: bold;
+        font-size: 150%;
+    }
+
+    .choropleth-legend .choropleth-legend-nodata {
+        padding-left: 0;
+    }
+
+    .choropleth-legend-nodata-explanation a {
+        text-decoration: none;
+    }
+    .choropleth-legend-nodata-explanation a i {
+        display: none;
+    }
+
+    #filters-and-aairbarchart {
+        page-break-inside: avoid;
+        padding-top: 1em;
+        margin-bottom: 3em;
     }
 
     #logo-img-print {
